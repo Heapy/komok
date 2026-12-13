@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Heapy/setup-ktc@e0a603c477110083db0b44f302deb188d4991ea0 # v1.1.0
+      - uses: Heapy/setup-ktc@c87d2a5de48c2e3cea34ab150c808dc3bb318518 # v1.1.1
       - name: "Restore locked build plugins"
         run: |
           ./ktc-plugins sync
           ./ktc-plugins verify
-      - uses: Heapy/ktc-check@2f2dea35c8738d5c14446c56fe23da2d37aa1796 # v1.1.1
+      - uses: Heapy/ktc-check@eb54203bf210a1fd6c8f1708935972c834ede82c # v1.1.2
         with:
           platforms: jvm, linuxX64, wasmJs
       - run: ./kotlin 'do' distTar -m komok-app
@@ -42,7 +42,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
-      - uses: Heapy/setup-ktc@e0a603c477110083db0b44f302deb188d4991ea0 # v1.1.0
+      - uses: Heapy/setup-ktc@c87d2a5de48c2e3cea34ab150c808dc3bb318518 # v1.1.1
       - name: "Restore locked build plugins (Unix)"
         if: runner.os != 'Windows'
         run: |
@@ -55,7 +55,7 @@ jobs:
           ./ktc-plugins.bat sync
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./ktc-plugins.bat verify
-      - uses: Heapy/ktc-check@2f2dea35c8738d5c14446c56fe23da2d37aa1796 # v1.1.1
+      - uses: Heapy/ktc-check@eb54203bf210a1fd6c8f1708935972c834ede82c # v1.1.2
         with:
           modules: komok-tech-to-be-injected
           platforms: ${{ matrix.platform }}
