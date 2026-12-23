@@ -2,10 +2,10 @@ package io.heapy.komok.business.entity
 
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import io.heapy.komok.auth.common.UserContext
-import io.heapy.komok.tech.utils.slf4j.Logger
 import kotlinx.coroutines.flow.toList
 import org.bson.Document
 import org.bson.types.ObjectId
+import org.slf4j.LoggerFactory
 
 class MongoEntityDao(
     private val database: MongoDatabase
@@ -95,5 +95,7 @@ class MongoEntityDao(
             }
     }
 
-    private companion object : Logger()
+    private companion object {
+        val log = LoggerFactory.getLogger(MongoEntityDao::class.java)
+    }
 }

@@ -3,9 +3,9 @@ package io.heapy.komok.business.user
 import com.mongodb.client.model.Filters
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import io.heapy.komok.dao.mg.MongoV1.User
-import io.heapy.komok.tech.utils.slf4j.Logger
 import kotlinx.coroutines.flow.firstOrNull
 import org.bson.types.ObjectId
+import org.slf4j.LoggerFactory
 
 class UserDao(
     private val database: MongoDatabase,
@@ -75,5 +75,7 @@ class UserDao(
             .firstOrNull()
     }
 
-    private companion object : Logger()
+    private companion object {
+        val log = LoggerFactory.getLogger(UserDao::class.java)
+    }
 }

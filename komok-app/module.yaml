@@ -9,7 +9,7 @@ dependencies:
   - //komok-infra/komok-auth-common
   - //komok-tech/komok-tech-config
   - //komok-tech/komok-tech-config-dotenv
-  - //komok-tech/komok-tech-utils-slf4j
+  - $libs.slf4j.api
   - //komok-tech/komok-tech-time
   - //komok-dao-mg
   - //komok-server-common

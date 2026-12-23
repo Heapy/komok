@@ -1,6 +1,5 @@
 package io.heapy.komok.server.core
 
-import io.heapy.komok.tech.utils.slf4j.Logger
 import io.netty.bootstrap.ServerBootstrap
 import io.netty.channel.ChannelFuture
 import io.netty.channel.ChannelInitializer
@@ -16,6 +15,7 @@ import java.net.InetSocketAddress
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import org.slf4j.LoggerFactory
 
 class NettyServer(
     private val config: NettyServerConfiguration,
@@ -78,7 +78,9 @@ class NettyServer(
         )
     }
 
-    private companion object : Logger()
+    private companion object {
+        val log = LoggerFactory.getLogger(NettyServer::class.java)
+    }
 }
 
 class StoppedServer(

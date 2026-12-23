@@ -2,9 +2,9 @@ package io.heapy.komok.business.entrypoint
 
 import io.heapy.komok.infra.startup_tasks.StartupTaskExecutor
 import io.heapy.komok.infra.uptime.JvmUptime
-import io.heapy.komok.tech.utils.slf4j.Logger
 import io.ktor.server.cio.CIOApplicationEngine
 import io.ktor.server.engine.EmbeddedServer
+import org.slf4j.LoggerFactory
 
 class KomokApplication(
     private val server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>,
@@ -18,5 +18,7 @@ class KomokApplication(
         server.start(wait = true)
     }
 
-    private companion object : Logger()
+    private companion object {
+        val log = LoggerFactory.getLogger(KomokApplication::class.java)
+    }
 }

@@ -5,7 +5,7 @@ import io.heapy.komok.infra.argon2.PasswordHasher
 import io.heapy.komok.infra.password.PasswordGenerator
 import io.heapy.komok.infra.startup_tasks.StartupTask
 import io.heapy.komok.infra.totp.GenerateTimeBasedOneTimeKeyService
-import io.heapy.komok.tech.utils.slf4j.Logger
+import org.slf4j.LoggerFactory
 
 /**
  * This task creates a new user if no users found in the database
@@ -46,5 +46,7 @@ class AutoRegisterStartupTask(
         log.info("AutoRegisterStartupTask end")
     }
 
-    private companion object : Logger()
+    private companion object {
+        val log = LoggerFactory.getLogger(AutoRegisterStartupTask::class.java)
+    }
 }
