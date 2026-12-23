@@ -10,7 +10,7 @@ dependencies:
   - $libs.komok.tech.config.dotenv
   - $libs.komok.tech.di.lib
   - $libs.kotlinx.coroutines.jdk8
-  - $libs.kotlinx.serialization.json
+  - $kotlin.serialization.json
   - $libs.mongo: exported
   - $libs.junit.platform.launcher: runtime-only
 

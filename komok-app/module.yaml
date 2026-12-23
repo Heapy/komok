@@ -16,7 +16,8 @@ dependencies:
   - $libs.bouncycastle.bcpkix
   - $libs.komok.tech.di.lib
   - $libs.kotlinx.coroutines.jdk8
-  - $libs.kotlinx.serialization.json
+  - $kotlin.serialization.json
+  - $kotlin.serialization.hocon: runtime-only
   - $libs.netty
   - $libs.logback
   - $libs.ktor.serialization.kotlinx.json

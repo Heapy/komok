@@ -14,7 +14,7 @@ dependencies:
   - $libs.komok.tech.di.lib
   - $libs.logback
   - $libs.kotlinx.coroutines.jdk8
-  - $libs.kotlinx.serialization.json
+  - $kotlin.serialization.json
   - $libs.netty: exported
   - $libs.netty.kqueue
   - $libs.netty.epoll

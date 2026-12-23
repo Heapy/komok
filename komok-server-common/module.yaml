@@ -6,7 +6,7 @@ apply:
 
 dependencies:
   - $libs.kotlinx.coroutines.jdk8
-  - $libs.kotlinx.serialization.json
+  - $kotlin.serialization.json
   - $libs.ktor.server.cio: exported
   - $libs.junit.platform.launcher: runtime-only
 
