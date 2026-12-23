@@ -4,16 +4,17 @@ import io.heapy.komok.KomokBaseTest
 import io.heapy.komok.UnitTest
 import io.heapy.komok.auth.common.UserContext
 import io.heapy.komok.tech.config.buildMockKomokConfiguration
-import io.heapy.komok.tech.time.TestTimeSource
+import io.heapy.komok.tech.time.TimeSource
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.assertThrows
+import java.time.Clock
 import java.time.Instant
+import java.time.ZoneOffset
 import kotlin.time.Duration.Companion.minutes
 
 class JwtServiceTest : KomokBaseTest {
     @UnitTest
     fun `jwt token generated using configuration`() {
-        val timeSource = TestTimeSource()
         val mockConfig = {
             buildMockKomokConfiguration {
                 add(
@@ -32,17 +33,13 @@ class JwtServiceTest : KomokBaseTest {
         val module = createJwtModule {
             timeSourceModule {
                 timeSource {
-                    timeSource
+                    TimeSource(Clock.fixed(Instant.ofEpochSecond(1720159128), ZoneOffset.UTC))
                 }
             }
             configurationModule {
                 config(mockConfig)
             }
         }
-
-        timeSource.reset(
-            new = Instant.ofEpochSecond(1720159128),
-        )
 
         val token = module.jwtService.createToken(
             UserContext(id = "1"),

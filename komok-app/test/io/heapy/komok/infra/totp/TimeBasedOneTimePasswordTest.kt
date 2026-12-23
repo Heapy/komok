@@ -1,68 +1,32 @@
 package io.heapy.komok.infra.totp
 
 import io.heapy.komok.UnitTest
-import io.heapy.komok.tech.time.TestTimeSource
-import org.junit.jupiter.api.Assertions.*
+import io.heapy.komok.tech.time.TimeSource
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import java.time.Clock
 import java.time.Instant
+import java.time.ZoneOffset
 
 class TimeBasedOneTimePasswordTest {
-    @UnitTest
-    fun generate() {
-        val timeSource = TestTimeSource()
-        val module = createTimeBasedOneTimePasswordModule {
-            timeSourceModule {
-                timeSource {
-                    timeSource
-                }
+    private fun serviceAt(epochSecond: Long) = createTimeBasedOneTimePasswordModule {
+        timeSourceModule {
+            timeSource {
+                TimeSource(Clock.fixed(Instant.ofEpochSecond(epochSecond), ZoneOffset.UTC))
             }
         }
+    }.timeBasedOneTimePasswordService
 
-        timeSource.reset(
-            new = Instant.ofEpochSecond(1720159128),
-        )
-
-        val totp = module.timeBasedOneTimePasswordService
-            .generate("JBSWY3DPEHPK3PXP")
-
-        assertEquals(
-            "476288",
-            totp,
-        )
+    @UnitTest
+    fun generate() {
+        assertEquals("476288", serviceAt(1720159128).generate("JBSWY3DPEHPK3PXP"))
     }
 
     @UnitTest
     fun validate() {
-        val timeSource = TestTimeSource()
-        val module = createTimeBasedOneTimePasswordModule {
-            timeSourceModule {
-                timeSource {
-                    timeSource
-                }
-            }
-        }
-
-        timeSource.reset(
-            new = Instant.ofEpochSecond(1720159128),
-        )
-
-        val decision1 = module.timeBasedOneTimePasswordService
-            .validate(
-                secret = "JBSWY3DPEHPK3PXP",
-                totp = "476288",
-            )
-
-        assertTrue(decision1)
-
-        timeSource.reset(
-            new = Instant.ofEpochSecond(1720159158),
-        )
-
-        val decision2 = module.timeBasedOneTimePasswordService
-            .validate(
-                secret = "JBSWY3DPEHPK3PXP",
-                totp = "476288",
-            )
-
-        assertFalse(decision2)
+        val secret = "JBSWY3DPEHPK3PXP"
+        assertTrue(serviceAt(1720159128).validate(secret, "476288"))
+        assertFalse(serviceAt(1720159158).validate(secret, "476288"))
     }
 }

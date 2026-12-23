@@ -40,7 +40,6 @@ test-dependencies:
   - $libs.ktor.server.test.host
   - $libs.kotlinx.coroutines.test
   - $libs.mockk
-  - //komok-tech/komok-tech-time-test-fixtures
 
 settings:
   jvm:
