@@ -5,7 +5,6 @@ apply:
   - //templates/serialization.module-template.yaml
 
 dependencies:
-  - $libs.kotomi.config
   - $libs.kotlinx.coroutines.jdk8
   - $libs.kotlinx.serialization.json
   - $libs.ktor.server.cio: exported

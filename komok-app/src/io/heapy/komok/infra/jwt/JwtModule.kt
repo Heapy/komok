@@ -1,19 +1,17 @@
 package io.heapy.komok.infra.jwt
 
-import io.heapy.kotomi.config.ConfigurationModule
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
-import io.heapy.kotomi.time.TimeSourceModule
+import io.heapy.komok.tech.config.ConfigurationModule
+import io.heapy.komok.tech.di.lib.Module
+import io.heapy.komok.tech.time.TimeSourceModule
 
 @Module
-class JwtModule(
+open class JwtModule(
     private val configurationModule: ConfigurationModule,
     private val timeSourceModule: TimeSourceModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun jwtConfiguration(): JwtConfiguration =
+    open val jwtConfiguration: JwtConfiguration by lazy {
         configurationModule
-            .config()
+            .config
             .read(
                 deserializer = JwtConfiguration.serializer(),
                 path = "jwt",
@@ -23,11 +21,12 @@ class JwtModule(
                     "Secret must be at least 128 characters long"
                 }
             }
+    }
 
-    context(_: KotomiContext)
-    suspend fun jwtService(): JwtService =
+    open val jwtService: JwtService by lazy {
         DefaultJwtService(
-            jwtConfiguration = jwtConfiguration(),
-            timeSource = timeSourceModule.timeSource(),
+            jwtConfiguration = jwtConfiguration,
+            timeSource = timeSourceModule.timeSource,
         )
+    }
 }

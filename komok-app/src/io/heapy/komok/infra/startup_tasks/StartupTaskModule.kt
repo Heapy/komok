@@ -1,29 +1,27 @@
 package io.heapy.komok.infra.startup_tasks
 
 import io.heapy.komok.business.register.auto.AutoRegisterStartupTaskModule
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
-import kotlinx.coroutines.Job
+import io.heapy.komok.tech.di.lib.Module
 import kotlinx.coroutines.SupervisorJob
 
 @Module
-class StartupTaskModule(
+open class StartupTaskModule(
     private val autoRegisterStartupTaskModule: AutoRegisterStartupTaskModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun startupTasks(): List<StartupTask> =
+    open val startupTasks by lazy {
         listOf(
-            autoRegisterStartupTaskModule.autoRegisterStartupTask(),
+            autoRegisterStartupTaskModule.autoRegisterStartupTask,
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun applicationJob(): Job =
+    open val applicationJob by lazy {
         SupervisorJob()
+    }
 
-    context(_: KotomiContext)
-    suspend fun startupTaskExecutor(): StartupTaskExecutor =
+    open val startupTaskExecutor by lazy {
         StartupTaskExecutor(
-            startupTasks = startupTasks(),
-            applicationJob = applicationJob(),
+            startupTasks = startupTasks,
+            applicationJob = applicationJob,
         )
+    }
 }

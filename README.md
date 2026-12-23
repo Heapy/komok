@@ -21,18 +21,8 @@ for the intended scope and current implementation baseline.
 
 ## Build
 
-Komok consumes `io.heapy.kotomi:kotomi-*` Maven artifacts. Until those artifacts
-have a public release, build the pinned Kotomi revision into Maven Local first:
-
-```sh
-git clone https://github.com/Heapy/kotomi.git ../kotomi
-git -C ../kotomi checkout "$(cat kotomi.ref)"
-(cd ../kotomi && ./ktc-plugins sync && ./publish-local)
-```
-
-If Kotomi is already checked out, use that checkout for the last two commands.
-The `kotomi.ref` commit and `libs.versions.toml` version are updated together.
-CI builds the same pinned revision before building Komok.
+The JVM build resolves released libraries from Maven Central. Only this checkout
+is required.
 
 ```sh
 ./ktc-plugins sync

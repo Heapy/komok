@@ -1,18 +1,17 @@
 package io.heapy.komok.infra.password
 
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 import java.security.SecureRandom
 
 @Module
-class PasswordGeneratorModule {
-    context(_: KotomiContext)
-    suspend fun random(): SecureRandom =
+open class PasswordGeneratorModule {
+    open val random by lazy {
         SecureRandom()
+    }
 
-    context(_: KotomiContext)
-    suspend fun passwordGenerator(): PasswordGenerator =
+    open val passwordGenerator by lazy {
         PasswordGenerator(
-            random = random(),
+            random = random,
         )
+    }
 }

@@ -3,18 +3,18 @@ product: jvm/app
 apply:
   - //templates/jvm.module-template.yaml
   - //templates/serialization.module-template.yaml
-  - //templates/runtime.module-template.yaml
+  - //templates/di.module-template.yaml
 
 dependencies:
   - //komok-infra/komok-auth-common
-  - $libs.kotomi.config
-  - $libs.kotomi.config.dotenv
-  - $libs.kotomi.utils.slf4j
-  - $libs.kotomi.time
+  - $libs.komok.tech.config
+  - $libs.komok.tech.config.dotenv
+  - $libs.slf4j.api
+  - $libs.komok.tech.time
   - //komok-dao-mg
   - //komok-server-common
   - $libs.bouncycastle.bcpkix
-  - $libs.kotomi.runtime
+  - $libs.komok.tech.di.lib
   - $libs.kotlinx.coroutines.jdk8
   - $libs.kotlinx.serialization.json
   - $libs.netty
@@ -40,7 +40,6 @@ test-dependencies:
   - $libs.ktor.server.test.host
   - $libs.kotlinx.coroutines.test
   - $libs.mockk
-  - $libs.kotomi.time.test.fixtures
 
 settings:
   jvm:

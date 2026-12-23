@@ -1,18 +1,17 @@
 package io.heapy.komok.infra.session_token
 
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 import java.security.SecureRandom
 
 @Module
-class SessionTokenServiceModule {
-    context(_: KotomiContext)
-    suspend fun random(): SecureRandom =
+open class SessionTokenServiceModule {
+    open val random by lazy {
         SecureRandom()
+    }
 
-    context(_: KotomiContext)
-    suspend fun sessionTokenService(): SessionTokenService =
+    open val sessionTokenService by lazy {
         SecureRandomSessionTokenService(
-            random = random(),
+            random = random,
         )
+    }
 }

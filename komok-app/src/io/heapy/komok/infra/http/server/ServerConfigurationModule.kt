@@ -1,19 +1,18 @@
 package io.heapy.komok.infra.http.server
 
-import io.heapy.kotomi.config.ConfigurationModule
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.config.ConfigurationModule
+import io.heapy.komok.tech.di.lib.Module
 
 @Module
-class ServerConfigurationModule(
+open class ServerConfigurationModule(
     private val configurationModule: ConfigurationModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun config(): ServerConfiguration =
+    open val config: ServerConfiguration by lazy {
         configurationModule
-            .config()
+            .config
             .read(
                 deserializer = ServerConfiguration.serializer(),
                 path = "server",
             )
+    }
 }

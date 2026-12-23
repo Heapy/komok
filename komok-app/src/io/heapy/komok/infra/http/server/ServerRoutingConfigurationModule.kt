@@ -3,28 +3,27 @@ package io.heapy.komok.infra.http.server
 import io.heapy.komok.business.AnonymousRoutesModule
 import io.heapy.komok.business.AuthenticatedRoutesModule
 import io.heapy.komok.server.common.KomokRoutes
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 
 @Module
-class ServerRoutingConfigurationModule(
+open class ServerRoutingConfigurationModule(
     private val serverConfigurationModule: ServerConfigurationModule,
     private val anonymousRoutesModule: AnonymousRoutesModule,
     private val authenticatedRoutesModule: AuthenticatedRoutesModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun routes(): KomokRoutes =
+    open val routes: KomokRoutes by lazy {
         KomokRoutes(
             listOf(
-                staticFilesRoute(),
-                anonymousRoutesModule.anonymousRoutes(),
-                authenticatedRoutesModule.authenticatedRoutes(),
+                staticFilesRoute,
+                anonymousRoutesModule.anonymousRoutes,
+                authenticatedRoutesModule.authenticatedRoutes,
             ),
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun staticFilesRoute(): StaticFilesRoute =
+    open val staticFilesRoute by lazy {
         StaticFilesRoute(
-            resources = serverConfigurationModule.config().resources,
+            resources = serverConfigurationModule.config.resources,
         )
+    }
 }

@@ -5,6 +5,7 @@ import io.heapy.komok.auth.common.UserContext
 import kotlinx.coroutines.flow.toList
 import org.bson.Document
 import org.bson.types.ObjectId
+import org.slf4j.LoggerFactory
 
 class MongoEntityDao(
     private val database: MongoDatabase
@@ -29,7 +30,7 @@ class MongoEntityDao(
                 )
             )
             .also {
-                println("Inserted post: $it")
+                log.info("Inserted post: $it")
             }
             .let {
                 it.insertedId?.asObjectId()?.value?.toString()
@@ -87,10 +88,14 @@ class MongoEntityDao(
                 )
             )
             .also {
-                println("Marked post as read: $it")
+                log.info("Marked post as read: $it")
             }
             .let {
                 it.matchedCount
             }
+    }
+
+    private companion object {
+        val log = LoggerFactory.getLogger(MongoEntityDao::class.java)
     }
 }

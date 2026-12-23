@@ -1,25 +1,22 @@
 package io.heapy.komok.infra.jwt
 
-import io.heapy.kotomi.runtime.*
 import io.heapy.komok.KomokBaseTest
 import io.heapy.komok.UnitTest
 import io.heapy.komok.auth.common.UserContext
-import io.heapy.kotomi.config.ConfigurationModule
-import io.heapy.kotomi.config.buildMockKotomiConfiguration
-import io.heapy.kotomi.time.TimeSourceModule
-import io.heapy.kotomi.time.TestTimeSource
-import kotlinx.coroutines.test.runTest
+import io.heapy.komok.tech.config.buildMockKomokConfiguration
+import io.heapy.komok.tech.time.TimeSource
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.assertThrows
+import java.time.Clock
 import java.time.Instant
+import java.time.ZoneOffset
 import kotlin.time.Duration.Companion.minutes
 
 class JwtServiceTest : KomokBaseTest {
     @UnitTest
-    fun `jwt token generated using configuration`() = runTest {
-        val timeSource = TestTimeSource()
+    fun `jwt token generated using configuration`() {
         val mockConfig = {
-            buildMockKotomiConfiguration {
+            buildMockKomokConfiguration {
                 add(
                     deserializer = JwtConfiguration.serializer(),
                     value = JwtConfiguration(
@@ -33,16 +30,18 @@ class JwtServiceTest : KomokBaseTest {
             }
         }
 
-        val graph = graph<JwtModule>().fork {
-            replace(TimeSourceModule.Bindings.timeSource, timeSource)
-            replace(ConfigurationModule.Bindings.config, mockConfig())
+        val module = createJwtModule {
+            timeSourceModule {
+                timeSource {
+                    TimeSource(Clock.fixed(Instant.ofEpochSecond(1720159128), ZoneOffset.UTC))
+                }
+            }
+            configurationModule {
+                config(mockConfig)
+            }
         }
 
-        timeSource.reset(
-            new = Instant.ofEpochSecond(1720159128),
-        )
-
-        val token = graph { jwtService() }.createToken(
+        val token = module.jwtService.createToken(
             UserContext(id = "1"),
         )
 
@@ -55,7 +54,7 @@ class JwtServiceTest : KomokBaseTest {
     @UnitTest
     fun `jwt require minimum secret size`() {
         val mockConfig = {
-            buildMockKotomiConfiguration {
+            buildMockKomokConfiguration {
                 add(
                     deserializer = JwtConfiguration.serializer(),
                     value = JwtConfiguration(
@@ -69,14 +68,14 @@ class JwtServiceTest : KomokBaseTest {
             }
         }
 
-        val graph = graph<JwtModule>().fork {
-            replace(ConfigurationModule.Bindings.config, mockConfig())
+        val module = createJwtModule {
+            configurationModule {
+                config(mockConfig)
+            }
         }
 
         val exception = assertThrows<IllegalArgumentException> {
-            runTest {
-                val _ = graph { jwtService() }
-            }
+            val _ = module.jwtService
         }
 
         assertEquals(

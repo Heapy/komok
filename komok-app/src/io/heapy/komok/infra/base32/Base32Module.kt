@@ -1,11 +1,10 @@
 package io.heapy.komok.infra.base32
 
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 
 @Module
-class Base32Module {
-    context(_: KotomiContext)
-    suspend fun base32(): Base32 =
+open class Base32Module {
+    open val base32: Base32 by lazy {
         Base32()
+    }
 }

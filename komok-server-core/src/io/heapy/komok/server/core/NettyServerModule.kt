@@ -1,28 +1,26 @@
 package io.heapy.komok.server.core
 
-import io.heapy.kotomi.config.ConfigurationModule
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.config.ConfigurationModule
+import io.heapy.komok.tech.di.lib.Module
 
 @Module
-class NettyServerModule(
+open class NettyServerModule(
     private val configurationModule: ConfigurationModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun ioHandlerFactoryProvider(): IoConfigurationProvider =
+    open val ioHandlerFactoryProvider: IoConfigurationProvider by lazy {
         SystemDependentIoConfigurationProvider()
+    }
 
-    context(_: KotomiContext)
-    suspend fun config(): NettyServerConfiguration =
+    open val config: NettyServerConfiguration by lazy {
         configurationModule
-            .config()
+            .config
             .read(
                 deserializer = DefaultNettyServerConfiguration.serializer(),
                 path = "netty",
             )
+    }
 
-    context(_: KotomiContext)
-    suspend fun rootHandler(): HttpHandler =
+    open val rootHandler: HttpHandler by lazy<HttpHandler> {
         object : HttpHandler {
             override suspend fun handleRequest(exchange: NettyHttpServerExchange) {
                 println("Calling handler")
@@ -30,12 +28,13 @@ class NettyServerModule(
                 exchange.endExchange()
             }
         }
+    }
 
-    context(_: KotomiContext)
-    suspend fun nettyServer(): NettyServer =
+    open val nettyServer: NettyServer by lazy {
         NettyServer(
-            config = config(),
-            rootHandler = rootHandler(),
-            ioConfigurationProvider = ioHandlerFactoryProvider(),
+            config = config,
+            rootHandler = rootHandler,
+            ioConfigurationProvider = ioHandlerFactoryProvider,
         )
+    }
 }

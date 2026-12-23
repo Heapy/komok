@@ -2,44 +2,43 @@ package io.heapy.komok.business.entity
 
 import io.heapy.komok.dao.mg.MongoModule
 import io.heapy.komok.server.common.KomokRoutes
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 
 @Module
-class EntityModule(
+open class EntityModule(
     private val mongoModule: MongoModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun routes(): KomokRoutes =
+    open val routes by lazy {
         KomokRoutes(
             routes = listOf(
-                entityInsertRoute(),
-                getLatestUnreadRoute(),
-                updateStatusRoute(),
+                entityInsertRoute,
+                getLatestUnreadRoute,
+                updateStatusRoute,
             ),
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun entityDao(): MongoEntityDao =
+    open val entityDao by lazy {
         MongoEntityDao(
-            database = mongoModule.komokDatabase(),
+            database = mongoModule.komokDatabase,
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun entityInsertRoute(): MongoEntityInsertRoute =
+    open val entityInsertRoute by lazy {
         MongoEntityInsertRoute(
-            mongoEntityDao = entityDao(),
+            mongoEntityDao = entityDao,
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun getLatestUnreadRoute(): MongoGetLatestUnreadRoute =
+    open val getLatestUnreadRoute by lazy {
         MongoGetLatestUnreadRoute(
-            mongoEntityDao = entityDao(),
+            mongoEntityDao = entityDao,
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun updateStatusRoute(): MongoUpdateStatusRoute =
+    open val updateStatusRoute by lazy {
         MongoUpdateStatusRoute(
-            mongoEntityDao = entityDao(),
+            mongoEntityDao = entityDao,
         )
+    }
 }

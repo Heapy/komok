@@ -5,6 +5,7 @@ import io.heapy.komok.infra.argon2.PasswordHasher
 import io.heapy.komok.infra.password.PasswordGenerator
 import io.heapy.komok.infra.startup_tasks.StartupTask
 import io.heapy.komok.infra.totp.GenerateTimeBasedOneTimeKeyService
+import org.slf4j.LoggerFactory
 
 /**
  * This task creates a new user if no users found in the database
@@ -17,13 +18,13 @@ class AutoRegisterStartupTask(
     private val autoRegisterStartupTaskConfiguration: AutoRegisterStartupTaskConfiguration,
 ) : StartupTask {
     override suspend fun execute() {
-        println("AutoRegisterStartupTask start")
+        log.info("AutoRegisterStartupTask start")
         if (userDao.getUserCount() == 0L) {
             val password = passwordGenerator.generate()
             val email = autoRegisterStartupTaskConfiguration.email
             val authenticatorKey = generateTimeBasedOneTimeKeyService
                 .generate(GenerateTimeBasedOneTimeKeyService.Algorithm.SHA512)
-            println(
+            log.info(
                 """
                 No users found, creating default user:
                 Email: $email
@@ -38,10 +39,14 @@ class AutoRegisterStartupTask(
                 authenticatorKey = authenticatorKey,
             )
 
-            println("Default user with id=$id created")
+            log.info("Default user with id=$id created")
         } else {
-            println("Users already found")
+            log.info("Users already found")
         }
-        println("AutoRegisterStartupTask end")
+        log.info("AutoRegisterStartupTask end")
+    }
+
+    private companion object {
+        val log = LoggerFactory.getLogger(AutoRegisterStartupTask::class.java)
     }
 }

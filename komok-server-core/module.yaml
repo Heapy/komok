@@ -3,15 +3,15 @@ product: jvm/lib
 apply:
   - //templates/jvm.module-template.yaml
   - //templates/serialization.module-template.yaml
-  - //templates/runtime.module-template.yaml
+  - //templates/di.module-template.yaml
 
 dependencies:
   - org.http4k:http4k-server-netty:6.61.0.0
   - io.undertow:undertow-core:2.4.4.Final
-  - $libs.kotomi.config
-  - $libs.kotomi.config.dotenv
-  - $libs.kotomi.utils.slf4j
-  - $libs.kotomi.runtime
+  - $libs.komok.tech.config
+  - $libs.komok.tech.config.dotenv
+  - $libs.slf4j.api
+  - $libs.komok.tech.di.lib
   - $libs.logback
   - $libs.kotlinx.coroutines.jdk8
   - $libs.kotlinx.serialization.json

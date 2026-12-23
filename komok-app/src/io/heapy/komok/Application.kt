@@ -1,17 +1,10 @@
 @file:JvmName("Application")
 package io.heapy.komok
 
-import io.heapy.kotomi.runtime.*
-import io.heapy.komok.business.entrypoint.KomokApplicationModule
-import kotlinx.coroutines.runBlocking
+import io.heapy.komok.business.entrypoint.createKomokApplicationModule
 
 fun main() {
-    runBlocking {
-        val graph = graph<KomokApplicationModule>()
-        try {
-            graph { komokApplication() }.run()
-        } finally {
-            graph.stop()
-        }
-    }
+    createKomokApplicationModule {}
+        .komokApplication
+        .run()
 }

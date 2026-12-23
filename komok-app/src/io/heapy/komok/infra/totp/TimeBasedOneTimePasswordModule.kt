@@ -1,31 +1,30 @@
 package io.heapy.komok.infra.totp
 
 import io.heapy.komok.infra.base32.Base32Module
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
-import io.heapy.kotomi.time.TimeSourceModule
+import io.heapy.komok.tech.di.lib.Module
+import io.heapy.komok.tech.time.TimeSourceModule
 import java.security.SecureRandom
 
 @Module
-class TimeBasedOneTimePasswordModule(
+open class TimeBasedOneTimePasswordModule(
     private val base32Module: Base32Module,
     private val timeSourceModule: TimeSourceModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun timeBasedOneTimePasswordService(): TimeBasedOneTimePasswordService =
+    open val timeBasedOneTimePasswordService by lazy {
         TimeBasedOneTimePasswordService(
-            base32 = base32Module.base32(),
-            timeSource = timeSourceModule.timeSource(),
+            base32 = base32Module.base32,
+            timeSource = timeSourceModule.timeSource,
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun random(): SecureRandom =
+    open val random by lazy {
         SecureRandom()
+    }
 
-    context(_: KotomiContext)
-    suspend fun generateTimeBasedOneTimeKeyService(): GenerateTimeBasedOneTimeKeyService =
+    open val generateTimeBasedOneTimeKeyService by lazy {
         GenerateTimeBasedOneTimeKeyService(
-            base32 = base32Module.base32(),
-            random = random(),
+            base32 = base32Module.base32,
+            random = random,
         )
+    }
 }

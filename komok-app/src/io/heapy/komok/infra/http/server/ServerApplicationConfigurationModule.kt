@@ -3,38 +3,37 @@ package io.heapy.komok.infra.http.server
 import io.heapy.komok.infra.jwt.JwtModule
 import io.heapy.komok.metrics.MetricsModule
 import io.heapy.komok.server.common.KomokServerFeatures
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 
 @Module
-class ServerApplicationConfigurationModule(
+open class ServerApplicationConfigurationModule(
     private val metricsModule: MetricsModule,
     private val jwtModule: JwtModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun features(): KomokServerFeatures =
+    open val features: KomokServerFeatures by lazy {
         KomokServerFeatures(
             features = listOf(
-                webSocketsFeature(),
-                callLoggingFeature(),
-                monitoringFeature(),
-                defaultFeature(),
+                webSocketsFeature,
+                callLoggingFeature,
+                monitoringFeature,
+                defaultFeature,
             ),
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun defaultFeature(): DefaultFeature =
-        DefaultFeature(jwtModule.jwtConfiguration())
+    open val defaultFeature by lazy {
+        DefaultFeature(jwtModule.jwtConfiguration)
+    }
 
-    context(_: KotomiContext)
-    suspend fun callLoggingFeature(): CallLoggingFeature =
+    open val callLoggingFeature by lazy {
         CallLoggingFeature()
+    }
 
-    context(_: KotomiContext)
-    suspend fun monitoringFeature(): MonitoringFeature =
-        MonitoringFeature(metricsModule.meterRegistry())
+    open val monitoringFeature by lazy {
+        MonitoringFeature(metricsModule.meterRegistry)
+    }
 
-    context(_: KotomiContext)
-    suspend fun webSocketsFeature(): WebSocketsFeature =
+    open val webSocketsFeature by lazy {
         WebSocketsFeature()
+    }
 }

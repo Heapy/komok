@@ -5,6 +5,7 @@ import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import io.heapy.komok.dao.mg.MongoV1.User
 import kotlinx.coroutines.flow.firstOrNull
 import org.bson.types.ObjectId
+import org.slf4j.LoggerFactory
 
 class UserDao(
     private val database: MongoDatabase,
@@ -28,7 +29,7 @@ class UserDao(
                 )
             )
             .also { result ->
-                println("User insert: $email acknowledged: ${result.wasAcknowledged()}")
+                log.info("User insert: {} acknowledged: {}", email, result.wasAcknowledged())
             }
 
         return objectId.toHexString()
@@ -72,5 +73,9 @@ class UserDao(
                 )
             )
             .firstOrNull()
+    }
+
+    private companion object {
+        val log = LoggerFactory.getLogger(UserDao::class.java)
     }
 }

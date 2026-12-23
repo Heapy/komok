@@ -1,12 +1,12 @@
 package io.heapy.komok.server.core
 
-import io.heapy.kotomi.utils.slf4j.Logger
 import io.netty.bootstrap.ServerBootstrap
 import io.netty.channel.ChannelFuture
 import io.netty.channel.ChannelInitializer
 import io.netty.channel.ChannelOption
 import io.netty.channel.MultiThreadIoEventLoopGroup
 import io.netty.channel.socket.SocketChannel
+import io.netty.handler.codec.http.HttpHeaderNames
 import io.netty.handler.codec.http.HttpObjectAggregator
 import io.netty.handler.codec.http.HttpServerCodec
 import io.netty.handler.codec.http.HttpServerKeepAliveHandler
@@ -15,6 +15,7 @@ import java.net.InetSocketAddress
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import org.slf4j.LoggerFactory
 
 class NettyServer(
     private val config: NettyServerConfiguration,
@@ -77,7 +78,9 @@ class NettyServer(
         )
     }
 
-    private companion object : Logger()
+    private companion object {
+        val log = LoggerFactory.getLogger(NettyServer::class.java)
+    }
 }
 
 class StoppedServer(
@@ -114,4 +117,32 @@ class StartedServer(
 
         return StoppedServer(port)
     }
+}
+
+class CreateUserHandler : HttpHandler {
+    override suspend fun handleRequest(exchange: NettyHttpServerExchange) {
+        val requestBody = exchange.getRequestBody()
+        exchange.setStatusCode(201)
+        exchange.setResponseContent(requestBody)
+        exchange.getResponseHeaders()[HttpHeaderNames.CONTENT_TYPE] = "application/json; charset=UTF-8"
+        exchange.endExchange()
+    }
+}
+
+fun main() {
+    val module = createNettyServerModule {
+        config {
+            object : NettyServerConfiguration {
+                override val port = 8080
+                override val shutdownTimeout = 1000
+                override val keepAlive = true
+                override val backlog = 128
+            }
+        }
+        rootHandler {
+            CreateUserHandler()
+        }
+    }
+
+    val _ = module.nettyServer.start()
 }

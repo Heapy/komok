@@ -1,25 +1,24 @@
 package io.heapy.komok.infra.argon2
 
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 import kotlinx.serialization.json.Json
 import java.security.SecureRandom
 import java.util.random.RandomGenerator
 
 @Module
-class PasswordHasherModule {
-    context(_: KotomiContext)
-    suspend fun passwordHasher(): PasswordHasher =
+open class PasswordHasherModule {
+    open val passwordHasher: PasswordHasher by lazy {
         Argon2idPasswordHasher(
-            json = json(),
-            randomGenerator = randomGenerator(),
+            json = json,
+            randomGenerator = randomGenerator,
         )
+    }
 
-    context(_: KotomiContext)
-    suspend fun randomGenerator(): RandomGenerator =
+    open val randomGenerator: RandomGenerator by lazy {
         SecureRandom()
+    }
 
-    context(_: KotomiContext)
-    suspend fun json(): Json =
+    open val json: Json by lazy {
         Json
+    }
 }

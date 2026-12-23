@@ -1,36 +1,28 @@
 package io.heapy.komok.infra.http.server
 
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 import io.ktor.server.cio.CIO
-import io.ktor.server.cio.CIOApplicationEngine
-import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.routing.routing
 
 @Module
-class ServerModule(
+open class ServerModule(
     private val serverRoutingConfigurationModule: ServerRoutingConfigurationModule,
     private val serverApplicationConfigurationModule: ServerApplicationConfigurationModule,
     private val serverConfigurationModule: ServerConfigurationModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun server(): EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration> {
-        val config = serverConfigurationModule.config()
-        val features = serverApplicationConfigurationModule.features()
-        val routes = serverRoutingConfigurationModule.routes()
-
-        return embeddedServer(
+    open val server by lazy {
+        embeddedServer(
             factory = CIO,
-            port = config.port,
-            host = config.host,
+            port = serverConfigurationModule.config.port,
+            host = serverConfigurationModule.config.host,
         ) {
-            features.run {
+            serverApplicationConfigurationModule.features.run {
                 install()
             }
 
             routing {
-                routes.run {
+                serverRoutingConfigurationModule.routes.run {
                     install()
                 }
             }

@@ -4,22 +4,22 @@ import io.heapy.komok.business.healthcheck.HealthCheckRoute
 import io.heapy.komok.business.login.LoginModule
 import io.heapy.komok.server.common.KomokRoute
 import io.heapy.komok.server.common.KomokRoutes
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 
 @Module
-class AnonymousRoutesModule(
+open class AnonymousRoutesModule(
     private val loginModule: LoginModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun anonymousRoutes(): KomokRoute =
+    open val anonymousRoutes: KomokRoute by lazy {
         KomokRoutes(
             routes = listOf(
-                healthCheckRoute(),
-                loginModule.loginRoute(),
+                healthCheckRoute,
+                loginModule.loginRoute,
             ),
         )
+    }
 
-    private fun healthCheckRoute(): HealthCheckRoute =
+    private val healthCheckRoute by lazy {
         HealthCheckRoute()
+    }
 }

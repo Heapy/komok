@@ -1,7 +1,6 @@
 package io.heapy.komok.infra.http.client
 
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 import io.ktor.client.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
@@ -9,9 +8,8 @@ import kotlinx.serialization.json.Json
 import io.ktor.client.engine.cio.CIO
 
 @Module
-class HttpClientModule {
-    context(_: KotomiContext)
-    suspend fun httpClient(): HttpClient =
+open class HttpClientModule {
+    open val httpClient by lazy {
         HttpClient(CIO) {
             install(ContentNegotiation) {
                 json(json = Json {
@@ -19,4 +17,5 @@ class HttpClientModule {
                 })
             }
         }
+    }
 }

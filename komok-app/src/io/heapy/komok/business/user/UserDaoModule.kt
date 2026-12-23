@@ -1,16 +1,15 @@
 package io.heapy.komok.business.user
 
 import io.heapy.komok.dao.mg.MongoModule
-import io.heapy.kotomi.runtime.KotomiContext
-import io.heapy.kotomi.runtime.Module
+import io.heapy.komok.tech.di.lib.Module
 
 @Module
-class UserDaoModule(
+open class UserDaoModule(
     private val mongoModule: MongoModule,
 ) {
-    context(_: KotomiContext)
-    suspend fun userDao(): UserDao =
+    open val userDao by lazy {
         UserDao(
-            database = mongoModule.komokDatabase(),
+            database = mongoModule.komokDatabase,
         )
+    }
 }

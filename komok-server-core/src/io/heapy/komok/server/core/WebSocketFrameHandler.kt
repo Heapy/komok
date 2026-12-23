@@ -1,6 +1,5 @@
 package io.heapy.komok.server.core
 
-import io.heapy.kotomi.utils.slf4j.Logger
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.SimpleChannelInboundHandler
 import io.netty.handler.codec.http.websocketx.TextWebSocketFrame
@@ -29,6 +28,4 @@ class WebSocketFrameHandler : SimpleChannelInboundHandler<WebSocketFrame>() {
         cause.printStackTrace()
         ctx.close()
     }
-
-    private companion object : Logger()
 }
