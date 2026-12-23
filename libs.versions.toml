@@ -1,17 +1,10 @@
 [versions]
 bouncycastle = "1.86"
-commonmark = "0.30.0"
-json-schema-validator = "3.0.8"
 junit = "6.1.3"
-kotaml = "0.111.0"
 komok = "1.2.0"
-kotlin = "2.4.21"
-kotlinpoet = "2.4.0"
 kotlinx-coroutines = "1.11.0"
-kotlinx-html = "0.12.0"
 kotlinx-serialization = "1.11.0"
 ktor = "3.6.0"
-ksp = "2.3.12"
 logback = "1.6.5"
 micrometer = "1.17.1"
 mockk = "1.14.11"
@@ -20,18 +13,10 @@ netty = "4.2.19.Final"
 slf4j = "2.0.20"
 
 [libraries]
-kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
-
 bouncycastle-bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
-
-commonmark = { module = "org.commonmark:commonmark", version.ref = "commonmark" }
-
-json-schema-validator = { module = "com.networknt:json-schema-validator", version.ref = "json-schema-validator" }
 
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit" }
-
-kotaml = { module = "io.heapy.kotaml:kotaml", version.ref = "kotaml" }
 
 komok-tech-config = { module = "io.heapy.komok:komok-tech-config", version.ref = "komok" }
 komok-tech-config-dotenv = { module = "io.heapy.komok:komok-tech-config-dotenv", version.ref = "komok" }
@@ -39,15 +24,9 @@ komok-tech-time = { module = "io.heapy.komok:komok-tech-time", version.ref = "ko
 komok-tech-di = { module = "io.heapy.komok:komok-tech-di", version.ref = "komok" }
 komok-tech-di-lib = { module = "io.heapy.komok:komok-tech-di-lib", version.ref = "komok" }
 
-kotlinpoet = { module = "com.squareup:kotlinpoet", version.ref = "kotlinpoet" }
-kotlinpoet-ksp = { module = "com.squareup:kotlinpoet-ksp", version.ref = "kotlinpoet" }
-
 kotlinx-coroutines-jdk8 = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-jdk8", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 
-kotlinx-html = { module = "org.jetbrains.kotlinx:kotlinx-html", version.ref = "kotlinx-html" }
-
-kotlinx-serialization-hocon = { module = "org.jetbrains.kotlinx:kotlinx-serialization-hocon", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 
 ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
@@ -64,8 +43,6 @@ ktor-server-resources = { module = "io.ktor:ktor-server-resources", version.ref 
 ktor-server-status-pages = { module = "io.ktor:ktor-server-status-pages", version.ref = "ktor" }
 ktor-server-test-host = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor" }
 ktor-server-websockets = { module = "io.ktor:ktor-server-websockets", version.ref = "ktor" }
-
-ksp = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "ksp" }
 
 logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 

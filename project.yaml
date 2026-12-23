@@ -6,10 +6,8 @@ modules:
   - komok-server-cookie-auth
   - komok-server-core
   - plugins/application
-  - plugins/bcv
   - plugins/kover
 
 plugins:
-  - //plugins/bcv
   - //plugins/kover
   - //plugins/application
