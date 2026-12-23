@@ -33,6 +33,9 @@ junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher
 
 kotaml = { module = "io.heapy.kotaml:kotaml", version.ref = "kotaml" }
 
+komok-tech-config = { module = "io.heapy.komok:komok-tech-config", version.ref = "komok" }
+komok-tech-config-dotenv = { module = "io.heapy.komok:komok-tech-config-dotenv", version.ref = "komok" }
+komok-tech-time = { module = "io.heapy.komok:komok-tech-time", version.ref = "komok" }
 komok-tech-di = { module = "io.heapy.komok:komok-tech-di", version.ref = "komok" }
 komok-tech-di-lib = { module = "io.heapy.komok:komok-tech-di-lib", version.ref = "komok" }
 

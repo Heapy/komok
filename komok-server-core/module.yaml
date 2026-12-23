@@ -8,10 +8,10 @@ apply:
 dependencies:
   - org.http4k:http4k-server-netty:6.61.0.0
   - io.undertow:undertow-core:2.4.4.Final
-  - //komok-tech/komok-tech-config
-  - //komok-tech/komok-tech-config-dotenv
+  - $libs.komok.tech.config
+  - $libs.komok.tech.config.dotenv
   - $libs.slf4j.api
-  - //komok-tech/komok-tech-di-lib
+  - $libs.komok.tech.di.lib
   - $libs.logback
   - $libs.kotlinx.coroutines.jdk8
   - $libs.kotlinx.serialization.json

@@ -7,14 +7,14 @@ apply:
 
 dependencies:
   - //komok-infra/komok-auth-common
-  - //komok-tech/komok-tech-config
-  - //komok-tech/komok-tech-config-dotenv
+  - $libs.komok.tech.config
+  - $libs.komok.tech.config.dotenv
   - $libs.slf4j.api
-  - //komok-tech/komok-tech-time
+  - $libs.komok.tech.time
   - //komok-dao-mg
   - //komok-server-common
   - $libs.bouncycastle.bcpkix
-  - //komok-tech/komok-tech-di-lib
+  - $libs.komok.tech.di.lib
   - $libs.kotlinx.coroutines.jdk8
   - $libs.kotlinx.serialization.json
   - $libs.netty

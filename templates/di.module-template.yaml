@@ -5,4 +5,4 @@ settings:
   kotlin:
     ksp:
       processors:
-        - //komok-tech/komok-tech-di
+        - $libs.komok.tech.di

@@ -6,9 +6,9 @@ apply:
   - //templates/di.module-template.yaml
 
 dependencies:
-  - //komok-tech/komok-tech-config
-  - //komok-tech/komok-tech-config-dotenv
-  - //komok-tech/komok-tech-di-lib
+  - $libs.komok.tech.config
+  - $libs.komok.tech.config.dotenv
+  - $libs.komok.tech.di.lib
   - $libs.kotlinx.coroutines.jdk8
   - $libs.kotlinx.serialization.json
   - $libs.mongo: exported
