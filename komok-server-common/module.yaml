@@ -2,15 +2,6 @@ product: jvm/lib
 
 apply:
   - //templates/jvm.module-template.yaml
-  - //templates/serialization.module-template.yaml
 
 dependencies:
-  - $libs.kotlinx.coroutines.jdk8
-  - $kotlin.serialization.json
-  - $libs.ktor.server.cio: exported
-  - $libs.junit.platform.launcher: runtime-only
-
-test-dependencies:
-  - $libs.junit.jupiter
-  - $libs.kotlinx.coroutines.test
-  - $libs.mockk
+  - $libs.ktor.server.core: exported

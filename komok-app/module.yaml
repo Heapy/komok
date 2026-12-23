@@ -13,12 +13,11 @@ dependencies:
   - $libs.komok.tech.time
   - //komok-dao-mg
   - //komok-server-common
-  - $libs.bouncycastle.bcpkix
+  - $libs.bouncycastle.bcprov
   - $libs.komok.tech.di.lib
-  - $libs.kotlinx.coroutines.jdk8
+  - $libs.kotlinx.coroutines.core
   - $kotlin.serialization.json
   - $kotlin.serialization.hocon: runtime-only
-  - $libs.netty
   - $libs.logback
   - $libs.ktor.serialization.kotlinx.json
   - $libs.ktor.client.cio
@@ -31,16 +30,12 @@ dependencies:
   - $libs.ktor.server.metrics.micrometer
   - $libs.micrometer.registry.prometheus
   - $libs.ktor.server.call.logging
-  - $libs.ktor.server.default.headers
   - $libs.ktor.server.caching.headers
   - $libs.ktor.server.status.pages
-  - $libs.junit.platform.launcher: runtime-only
 
 test-dependencies:
   - $libs.junit.jupiter
   - $libs.ktor.server.test.host
-  - $libs.kotlinx.coroutines.test
-  - $libs.mockk
 
 settings:
   jvm:

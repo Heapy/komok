@@ -12,7 +12,6 @@ import io.netty.handler.codec.http.HttpMethod
 import io.netty.handler.codec.http.HttpResponseStatus
 import io.netty.handler.codec.http.HttpUtil
 import io.netty.handler.codec.http.QueryStringDecoder
-import org.xnio.ChannelListener
 
 class NettyHttpServerExchange(
     private val ctx: ChannelHandlerContext,

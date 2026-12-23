@@ -6,22 +6,10 @@ apply:
   - //templates/di.module-template.yaml
 
 dependencies:
-  - org.http4k:http4k-server-netty:6.61.0.0
-  - io.undertow:undertow-core:2.4.4.Final
   - $libs.komok.tech.config
   - $libs.komok.tech.config.dotenv
   - $libs.slf4j.api
   - $libs.komok.tech.di.lib
   - $libs.logback
-  - $libs.kotlinx.coroutines.jdk8
-  - $kotlin.serialization.json
+  - $libs.kotlinx.coroutines.core
   - $libs.netty: exported
-  - $libs.netty.kqueue
-  - $libs.netty.epoll
-  - $libs.netty.iouring
-  - $libs.junit.platform.launcher: runtime-only
-
-test-dependencies:
-  - $libs.junit.jupiter
-  - $libs.kotlinx.coroutines.test
-  - $libs.mockk
