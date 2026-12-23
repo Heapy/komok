@@ -15,50 +15,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Heapy/setup-ktc@3ff82d156e51f2a9a5f6d64efe12c3edb7640127 # v1.1.2
       - name: "Restore locked build plugins"
-        run: |
-          ./ktc-plugins sync
-          ./ktc-plugins verify
+        uses: Heapy/setup-ktc-plugins@5de74f161cb07ad74e72ee28bfad228f4cce3bb4 # v1.0.0
+      - uses: Heapy/setup-ktc@3ff82d156e51f2a9a5f6d64efe12c3edb7640127 # v1.1.2
       - uses: Heapy/ktc-check@d6d2391888da727096f7c894ca22582cd5b934e0 # v1.1.3
         with:
-          platforms: jvm, linuxX64, wasmJs
+          platforms: jvm
       - run: ./kotlin 'do' distTar -m komok-app
       - uses: actions/upload-artifact@v7
         with:
           name: "Backend Application"
           path: "build/tasks/_komok-app_distTar@application/komok-app.tar"
           retention-days: 1
-  check-native:
-    name: "Check Native Library (${{ matrix.platform }})"
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-15
-            platform: macosArm64
-          - os: windows-latest
-            platform: mingwX64
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: Heapy/setup-ktc@3ff82d156e51f2a9a5f6d64efe12c3edb7640127 # v1.1.2
-      - name: "Restore locked build plugins (Unix)"
-        if: runner.os != 'Windows'
-        run: |
-          ./ktc-plugins sync
-          ./ktc-plugins verify
-      - name: "Restore locked build plugins (Windows)"
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          ./ktc-plugins.bat sync
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./ktc-plugins.bat verify
-      - uses: Heapy/ktc-check@d6d2391888da727096f7c894ca22582cd5b934e0 # v1.1.3
-        with:
-          modules: komok-tech-to-be-injected
-          platforms: ${{ matrix.platform }}
   build-and-push-backend-image:
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
@@ -67,7 +35,6 @@ jobs:
         packages: write
     needs:
       - build-backend
-      - check-native
     steps:
       - name: "Checkout"
         uses: actions/checkout@v7

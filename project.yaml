@@ -5,7 +5,6 @@ modules:
   - komok-server-common
   - komok-server-cookie-auth
   - komok-server-core
-  - komok-tech/komok-tech-to-be-injected
   - plugins/application
   - plugins/bcv
   - plugins/kover
