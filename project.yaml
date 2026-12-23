@@ -6,7 +6,6 @@ modules:
   - komok-server-cookie-auth
   - komok-server-core
   - komok-tech/komok-tech-api-dsl
-  - komok-tech/komok-tech-api-dsl-ui
   - komok-tech/komok-tech-config
   - komok-tech/komok-tech-config-common
   - komok-tech/komok-tech-config-dotenv
